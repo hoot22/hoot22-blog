@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第一篇：这里写文章标题 | 我的博客</title>
+  <meta name="description" content="文章的简短描述，会出现在搜索结果里">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="home">
+  <div class="bar" id="bar"></div>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">我的<span>博客</span></a>
+      <nav class="nav">
+        <a href="../index.html" data-nav="home">文章</a>
+        <a href="../archive.html" data-nav="archive">归档</a>
+        <a href="../about.html" data-nav="about">关于</a>
+        <a href="../feed.xml" data-nav="rss" class="hide-sm">RSS</a>
+      </nav>
+      <button class="icon-btn" id="theme" type="button" title="切换深浅色" aria-label="切换深浅色">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <a class="back" href="../index.html">← 返回文章列表</a>
+
+    <article class="article">
+      <!-- 标题 / 日期 / 标签 -->
+      <h1>第一篇：这里写文章标题</h1>
+      <div class="post-meta">
+        <time datetime="2026-11-20">2026 年 11 月 20 日</time>
+        <span class="dot">·</span>
+        <span>3 分钟阅读</span>
+        <span class="tag">随笔</span>
+        <span class="tag">开始</span>
+      </div>
+
+      <!-- ===== 正文开始 =====
+           下面这些标签演示了常用的排版：段落、小标题、列表、引用、代码、分割线。
+           不需要的直接删掉。 -->
+      <div class="content">
+        <p>这是正文第一段。写文章时保持一段三五行，手机上读起来最舒服。这里的内容全部是你的，想写什么写什么。</p>
+
+        <h2>小标题</h2>
+        <p>长文章用小标题分段，读者扫一眼就知道结构。<strong>加粗</strong>用来强调关键句，<em>斜体</em>用来标书名或术语，需要链接就写 <a href="https://example.com" target="_blank" rel="noopener">这样</a>。</p>
+
+        <h3>更小的小标题</h3>
+        <ul>
+          <li>无序列表，用来列举要点</li>
+          <li>每项尽量一行说完</li>
+          <li>不要嵌套太深</li>
+        </ul>
+
+        <ol>
+          <li>有序列表，用在步骤上</li>
+          <li>第二步</li>
+          <li>第三步</li>
+        </ol>
+
+        <blockquote>引用块用来放别人的话、或者一段需要单独强调的结论。</blockquote>
+
+        <p>代码用 <code>&lt;pre&gt;</code> + <code>&lt;code&gt;</code>：</p>
+        <pre><code>git add .
+git commit -m "写一篇新文章"
+git push</code></pre>
+
+        <p>需要配图的话，把图片放进 <code>../assets/</code>，然后：</p>
+        <pre><code>&lt;img src="../assets/example.jpg" alt="图片说明"&gt;</code></pre>
+
+        <hr>
+
+        <p>结尾可以留一句总结，或者直接结束 —— 不是每篇都需要升华。</p>
+      </div>
+      <!-- ===== 正文结束 ===== -->
+
+      <div class="post-nav">
+        <a href="../index.html">← 返回列表</a>
+        <a href="second-post.html">第二篇：怎么用这个模板加新文章 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="links">
+      <a href="../about.html">关于</a>
+      <a href="../archive.html">归档</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+    <div>© <span id="year">2026</span> 我的博客</div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

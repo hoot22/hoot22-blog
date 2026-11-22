@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我的博客</title>
+  <meta name="description" content="一个用 HTML / CSS 手写的静态博客">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="alternate" type="application/rss+xml" href="feed.xml" title="RSS">
+</head>
+<body data-page="home">
+  <div class="bar" id="bar"></div>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 改站名：这里 + 每个页面的 <title> -->
+      <a class="brand" href="index.html">我的<span>博客</span></a>
+      <nav class="nav">
+        <a href="index.html" data-nav="home">文章</a>
+        <a href="archive.html" data-nav="archive">归档</a>
+        <a href="about.html" data-nav="about">关于</a>
+        <a href="feed.xml" data-nav="rss" class="hide-sm">RSS</a>
+      </nav>
+      <button class="icon-btn" id="theme" type="button" title="切换深浅色" aria-label="切换深浅色">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>写点东西，留点记录</h1>
+      <p>这是一个可以直接双击打开的静态博客模板 —— 没有框架、没有构建、没有后端。</p>
+    </section>
+
+    <!-- ===== 文章列表开始 =====
+         新增文章：复制一个 <article class="post-item"> 块，改标题/日期/摘要/标签/链接。
+         最新的放最上面。 -->
+    <article class="post-item">
+      <div class="post-meta">
+        <time datetime="2026-11-20">2026 年 11 月 20 日</time>
+        <span class="dot">·</span>
+        <span>3 分钟阅读</span>
+      </div>
+      <h2><a href="posts/hello-world.html">第一篇：这里写文章标题</a></h2>
+      <p class="excerpt">这是摘要，一两句话说明这篇文章讲什么。列表页只显示这一小段，正文在 <code>posts/</code> 里的独立页面中。</p>
+      <div class="tags">
+        <span class="tag">随笔</span>
+        <span class="tag">开始</span>
+      </div>
+    </article>
+
+    <article class="post-item">
+      <div class="post-meta">
+        <time datetime="2026-11-10">2026 年 11 月 10 日</time>
+        <span class="dot">·</span>
+        <span>5 分钟阅读</span>
+      </div>
+      <h2><a href="posts/second-post.html">第二篇：怎么用这个模板加新文章</a></h2>
+      <p class="excerpt">四步：复制模板文件、改名、写内容、在首页和归档里加一条记录。具体步骤写在 README 里。</p>
+      <div class="tags">
+        <span class="tag">模板</span>
+        <span class="tag">使用说明</span>
+      </div>
+    </article>
+    <!-- ===== 文章列表结束 ===== -->
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="links">
+      <a href="about.html">关于</a>
+      <a href="archive.html">归档</a>
+      <a href="feed.xml">RSS</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>© <span id="year">2026</span> 我的博客 · 用 HTML + CSS 手写</div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
