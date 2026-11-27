@@ -27,9 +27,9 @@ avatar:
 favicon: /img/favicon.svg
 
 # ---------- 首页 / 文章顶部大图 ----------
-# 想换成自己的图：把图片放进 source/img/，然后把下面两行改成 /img/你的图.jpg
-# （jpg/png 比 svg 更适合做背景图，这里用 svg 是为了免额外素材、离线可用）
-index_img: /img/banner.svg
+# 注意：index_img 必须是「整条 CSS background 声明」，只写路径会失效（标题会变白字白底）
+# 想换成自己的图：放进 source/img/，把两处路径改成 /img/你的图.jpg
+index_img: "background: url(/img/banner.svg) top / cover no-repeat"
 default_top_img: /img/banner.svg
 
 # ---------- 首页副标题（打字机效果） ----------
