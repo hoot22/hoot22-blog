@@ -96,3 +96,21 @@ aside:
 runtimeshow:
   enable: true
   publish_date: 11/28/2026 00:00:00
+
+# ---------- 打赏二维码 ----------
+# 默认用本地占位图；换成自己的收款码：把图放进 source/img/ 再改下面两行路径
+reward:
+  enable: true
+  QR_code:
+    - img: /img/reward-wechat.svg
+      link:
+      text: 微信
+    - img: /img/reward-alipay.svg
+      link:
+      text: 支付宝
+
+# ---------- 文章底部社交分享按钮 ----------
+# 默认关闭（主题默认会显示 Facebook / Twitter / 微信 / 微博 / QQ）
+# 想只保留部分平台：enable: true 并改 sites，例如 sites: wechat,weibo
+sharejs:
+  enable: false
