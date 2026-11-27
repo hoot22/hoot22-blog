@@ -110,7 +110,9 @@ timezone: 'Asia/Shanghai'
 | 头像 | `avatar.img`（默认是内置的 `img/avatar.svg`，换成你的图片路径） |
 | 首页/文章横幅 | `index_img`、`default_top_img` |
 | 首页打字机副标题 | `subtitle.sub` |
-| 建站年份 | `footer.owner.since` |
+| 建站天数（侧边栏网站资讯） | `runtimeshow.publish_date`（格式 `月/日/年 时:分:秒`） |
+| 页脚年份 | `footer.owner.since` |
+| 侧边栏公众号卡片 | `aside.card_weixin`（**默认关闭**；要用就放自己的二维码图并填 `face`/`backFace`） |
 | 评论 | `comments.use`（需先部署评论服务） |
 
 ---

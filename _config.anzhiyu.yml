@@ -80,3 +80,19 @@ toc:
 comments:
   use:
   text: false
+
+# ---------- 侧边栏：公众号卡片 ----------
+# 默认关闭。想用：把公众号二维码图片放进 source/img/，
+# 然后把下面 enable 改成 true，并填好 face（正面图）和 backFace（二维码图）。
+# 主题默认图是主题作者本人的公众号，不要直接沿用。
+aside:
+  card_weixin:
+    enable: false
+    face: /img/wechat-front.svg
+    backFace: /img/wechat-qrcode.svg
+
+# ---------- 建站天数（侧边栏「网站资讯」卡片） ----------
+# 格式：月/日/年 时:分:秒（Month/Day/Year）
+runtimeshow:
+  enable: true
+  publish_date: 11/28/2026 00:00:00
