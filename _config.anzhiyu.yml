@@ -1,0 +1,82 @@
+# ============================================================
+# AnZhiYu 主题配置（覆盖 themes/anzhiyu/_config.yml）
+# 这里只写要改的项，没写的沿用主题默认值。
+# 完整配置项看：themes/anzhiyu/_config.yml
+# 主题文档：https://docs.anheyu.com/
+# ============================================================
+
+# ---------- 顶部菜单 ----------
+# 格式：名称: 路径 || 图标（图标可省略）
+menu:
+  首页: /
+  归档: /archives/ || anzhiyu-icon-box-archive
+  分类: /categories/ || anzhiyu-icon-shapes
+  标签: /tags/ || anzhiyu-icon-tags
+  关于: /about/ || anzhiyu-icon-paper-plane
+
+# ---------- 社交图标 ----------
+social:
+  Github: https://github.com/hoot22 || anzhiyu-icon-github
+
+# ---------- 头像 ----------
+avatar:
+  img: /img/avatar.svg
+  effect: false
+
+# ---------- 站点图标 ----------
+favicon: /img/favicon.svg
+
+# ---------- 首页 / 文章顶部大图 ----------
+# 想换成自己的图：把图片放进 source/img/，然后把下面两行改成 /img/你的图.jpg
+# （jpg/png 比 svg 更适合做背景图，这里用 svg 是为了免额外素材、离线可用）
+index_img: /img/banner.svg
+default_top_img: /img/banner.svg
+
+# ---------- 首页副标题（打字机效果） ----------
+subtitle:
+  enable: true
+  effect: true
+  source: false # 关闭第三方一言服务，只用自己的句子
+  sub:
+    - 写点东西，留点记录
+    - 记录折腾过的工具和踩过的坑
+    - 保持好奇
+
+# ---------- 本地搜索 ----------
+# 需要 hexo-generator-searchdb（package.json 里已装）
+local_search:
+  enable: true
+  preload: true
+
+# ---------- 加载动画 ----------
+# 默认动画用远程头像图，这里关掉，首屏更快也不依赖外网
+preloader:
+  enable: false
+
+# ---------- 页脚 ----------
+footer:
+  owner:
+    enable: true
+    since: 2026 # 建站年份
+  runtime:
+    enable: false
+  bdageitem:
+    enable: false
+
+# ---------- 代码高亮风格 ----------
+# light / darker / pale night / ocean / mac / mac light
+highlight_theme: mac
+
+# ---------- 文章目录（右侧悬浮） ----------
+toc:
+  post: true
+  page: false
+  number: true
+  expand: false
+  style_simple: true
+
+# ---------- 评论 ----------
+# 默认关闭。要用评论得先选一个服务（Valine / Twikoo / Waline / Artalk / giscus 等）
+comments:
+  use:
+  text: false

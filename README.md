@@ -1,7 +1,64 @@
 # 我的博客
 
-一个**纯静态**的博客模板：HTML + CSS + 原生 JS，没有框架、没有构建步骤、没有后端。
-双击 `index.html` 就能看，推上 GitHub Pages 就能用。
+Hexo + [AnZhiYu（安知鱼）主题](https://github.com/anzhiyu-c/hexo-theme-anzhiyu) 搭的静态博客。
+写 Markdown，推上 GitHub，Actions 自动构建并发布到 GitHub Pages。
+
+---
+
+## 本地预览
+
+需要 Node.js 18+。
+
+```bash
+npm install     # 只第一次需要
+npm run server  # 启动本地服务，打开 http://localhost:4000
+```
+
+改完文章保存、刷新浏览器即可，不用重启。
+
+其它常用命令：
+
+```bash
+npm run build   # 生成静态文件到 public/
+npm run clean   # 清掉生成结果和缓存
+npm run new -- "文章标题"   # 新建一篇文章
+```
+
+---
+
+## 写一篇新文章
+
+```bash
+npm run new -- "我的第一篇"
+```
+
+会在 `source/_posts/` 下生成 `我的第一篇.md`，直接编辑：
+
+```markdown
+---
+title: 我的第一篇
+date: 2026-11-27 23:30:00
+tags:
+  - 随笔
+categories:
+  - 博客
+description: 文章摘要，会出现在列表和搜索里
+---
+
+正文从这里开始，正常写 Markdown 就行。
+```
+
+常用 front-matter：
+
+| 字段 | 作用 |
+| --- | --- |
+| `tags` | 标签，可多个 |
+| `categories` | 分类，通常一个 |
+| `description` | 摘要 |
+| `cover` | 列表卡片封面图 |
+| `top_img` | 文章顶部大图（可选，不填用默认） |
+
+图片放进 `source/img/`，引用写 `/img/xxx.png`。
 
 ---
 
@@ -9,129 +66,135 @@
 
 ```
 my-blog/
-├── index.html           首页（文章列表）
-├── archive.html         归档（按年分组）
-├── about.html           关于
-├── feed.xml             RSS 订阅源（手写维护）
-├── assets/
-│   ├── style.css        全站样式（改配色只动 :root 变量）
-│   └── app.js           深浅色切换 / 导航高亮 / 阅读进度条
-├── posts/
-│   ├── _template.html   新文章模板（复制它写新文章）
-│   ├── hello-world.html 示例文章 1（可删）
-│   └── second-post.html 示例文章 2（可删）
-├── .nojekyll            让 GitHub Pages 不跑 Jekyll（必须保留）
-└── .gitignore
+├── _config.yml           站点配置（站名、作者、URL、主题）
+├── _config.anzhiyu.yml   主题配置（菜单、头像、社交、搜索…）
+├── package.json          依赖与命令
+├── scaffolds/            新建文章/页面的模板
+├── source/
+│   ├── _posts/           文章（Markdown）
+│   ├── about/            关于页
+│   ├── categories/       分类页（type: categories）
+│   ├── tags/             标签页（type: tags）
+│   └── img/              图片、头像、横幅、图标
+├── themes/anzhiyu/       主题（已内置，不用单独装）
+└── .github/workflows/    GitHub Pages 自动部署
 ```
 
+> **不要直接改 `themes/anzhiyu/` 里的文件**。主题配置统一写在 `_config.anzhiyu.yml`，
+> 它会覆盖主题默认值（深度合并），这样以后更新主题不会丢配置。
+
 ---
 
-## 本地预览
+## 改站点信息
 
-直接双击 `index.html` 用浏览器打开即可（`file://` 下所有功能都正常）。
+**站点级**（`_config.yml`）：
 
-想用本地服务器（更接近线上环境）：
-
-```bash
-cd my-blog
-python3 -m http.server 8000
-# 然后浏览器打开 http://localhost:8000
+```yaml
+title: 我的博客
+description: 这里写一句站点简介
+author: hoot22
+language: zh-CN
+timezone: 'Asia/Shanghai'
 ```
 
----
+**主题级**（`_config.anzhiyu.yml`）：菜单、社交、头像、横幅、副标题、搜索、页脚、
+代码高亮风格、评论开关等。可选项全部在 `themes/anzhiyu/_config.yml` 里带注释，
+想改什么就去那边查字段名，然后抄到 `_config.anzhiyu.yml` 里改值。
 
-## 加一篇新文章（四步）
+几个最常改的：
 
-1. **复制模板**：把 `posts/_template.html` 复制成新文件，文件名用英文小写加连字符，
-   例如 `posts/my-first-post.html`。
-2. **写内容**：改 `title`、`h1`、日期、标签和正文（正文写在 `<div class="content">` 里）。
-3. **加到首页**：编辑 `index.html`，在 `<!-- 文章列表开始 -->` 标记下复制一个
-   `<article class="post-item">` 块，改成新文章的信息。**新的放最上面。**
-4. **加到归档**：编辑 `archive.html`，在对应年份下加一行 `<div class="arch-item">`。
-
-顺手把 `feed.xml` 里的 `<item>` 也加一条（可跳过，只影响 RSS 订阅器）。
-
----
-
-## 改成你自己的信息
-
-| 要改什么 | 改哪里 |
-|---|---|
-| 站名 | 每个页面的 `.brand` 和 `<title>` |
-| 导航 | 每个页面的 `<nav class="nav">`（**每个页面都要改，因为模板没有引入机制**） |
-| 个人介绍 | `about.html` 里 `<!-- 下面整块替换成你自己的内容 -->` 之间 |
-| 页脚 | 每个页面的 `<footer>` |
-| 配色 | `assets/style.css` 顶部 `:root` 里的变量（深色在 `[data-theme="dark"]`） |
-| 域名（RSS 用） | `feed.xml` 里所有 `https://example.com` 替换成你的域名 |
-
-配色变量当前是：暖白底 + 墨绿强调（`--accent: #2f6f5a`）。换成蓝色只要改这一行。
+| 想改什么 | 位置 |
+| --- | --- |
+| 顶部菜单 | `_config.anzhiyu.yml` → `menu` |
+| 社交图标 | `social` |
+| 头像 | `avatar.img`（默认是内置的 `img/avatar.svg`，换成你的图片路径） |
+| 首页/文章横幅 | `index_img`、`default_top_img` |
+| 首页打字机副标题 | `subtitle.sub` |
+| 建站年份 | `footer.owner.since` |
+| 评论 | `comments.use`（需先部署评论服务） |
 
 ---
 
-## 部署到 GitHub Pages（免费）
+## 部署到 GitHub Pages
+
+1. 在 GitHub 新建仓库（比如 `my-blog`），把本仓库推上去：
 
 ```bash
-# 1. 在 GitHub 新建仓库，比如 my-blog
-# 2. 在本地执行
-git remote add origin https://github.com/你的用户名/my-blog.git
+git remote add origin https://github.com/<你的用户名>/my-blog.git
 git branch -M main
 git push -u origin main
-
-# 3. 打开仓库 Settings → Pages
-#    Source 选 "Deploy from a branch"，Branch 选 main / (root)，保存
-# 4. 等一分钟，访问 https://你的用户名.github.io/my-blog/
 ```
 
-如果想用**用户名根域名**（`https://你的用户名.github.io/`），仓库名必须叫
-`你的用户名.github.io`。
+2. 打开仓库 **Settings → Pages**，把 **Source** 改成 **GitHub Actions**。
 
-### 三个容易踩的坑
+3. 推送到 `main` 后，`.github/workflows/pages.yml` 会自动构建并发布。
+   在仓库 **Actions** 页能看到进度，完成后访问：
 
-1. **文件名大小写**：GitHub Pages 跑在 Linux 上，`Post.html` 和 `post.html` 是两个文件。
-   本地 Windows 上看着正常，推上去就 404。
-2. **`.nojekyll` 别删**：Jekyll 会忽略下划线开头的文件，`posts/_template.html` 会消失。
-3. **改了内容浏览器没变**：CDN 有缓存，等一两分钟，或者强制刷新（Ctrl/Cmd + Shift + R）。
+```
+https://<你的用户名>.github.io/my-blog/
+```
 
-### 自定义域名（可选）
+### ⚠️ 部署前必须改 `_config.yml` 的 URL
 
-1. 在仓库根目录新建 `CNAME` 文件，写一行你的域名（不带 `https://`）
-2. 去域名服务商加 CNAME 记录指向 `你的用户名.github.io`
-3. 仓库 Settings → Pages 勾选 Enforce HTTPS
+部署到 **项目页**（`用户名.github.io/仓库名/`）：
 
-> 静态站不需要服务器，也不涉及备案。**不要把静态站挂到需要备案的云服务器上。**
+```yaml
+url: https://<你的用户名>.github.io/<仓库名>
+root: /<仓库名>/
+```
+
+部署到 **用户页**（仓库名就叫 `<用户名>.github.io`）：
+
+```yaml
+url: https://<你的用户名>.github.io
+root: /
+```
+
+不改这两行，线上会样式全丢（资源 404）。
+
+### 用自定义域名
+
+1. 在 `source/` 下新建 `CNAME` 文件，写一行域名（不带 `https://`）
+2. 域名服务商加 CNAME 记录指向 `<你的用户名>.github.io`
+3. 改 `_config.yml` 的 `url`，`root: /`，再重新推送
+4. 仓库 Settings → Pages 勾选 Enforce HTTPS
+
+---
+
+## 常见问题
+
+**构建失败 / 页面空白**
+先 `npm run clean` 再 `npm run build`。换主题、改配置后最容易出缓存问题。
+
+**主题样式没生效**
+检查 `_config.yml` 里 `theme: anzhiyu` 和 `themes/anzhiyu/` 目录名是否一致。
+
+**想加评论**
+主题支持 Valine / Twikoo / Waline / Artalk / giscus 等，先在对应服务注册拿到
+appId / 服务地址，再填到 `_config.anzhiyu.yml` 的 `comments` 段。
+
+**升级主题**
+主题是内置在仓库里的（`themes/anzhiyu/`），升级时直接用新版本覆盖这个目录。
+因为你的自定义都在 `_config.anzhiyu.yml`，不会被覆盖。
+
+**关于主题授权**
+AnZhiYu 主题是 GPL-3.0，这里是按主题作者的说明直接内置使用；若再分发请遵守其许可。
 
 ---
 
 ## 关于 git
 
-仓库已初始化，首个提交的作者是：
+首个提交作者配置为：
 
 ```
 hoot22 <155173296+hoot22@users.noreply.github.com>
 ```
 
-这是 GitHub 的 noreply 邮箱（不暴露真实邮箱，提交也能正确计入你的贡献图）。
-想换成本地其他身份：
+GitHub noreply 邮箱，不暴露真实邮箱，提交也能计入贡献图。想换：
 
 ```bash
 git config user.name "你的名字"
 git config user.email "你的邮箱"
 ```
 
-只影响当前仓库；想全局改加 `--global`。
-
-日常提交：
-
-```bash
-git add .
-git commit -m "新增文章：xxx"
-git push
-```
-
----
-
-## 以后想升级成真正的博客系统？
-
-现在这套是「手写 HTML」路线：零依赖、改起来直接、但文章多了要手动维护列表。
-如果以后文章多到几十篇，可以换成静态生成器（Hexo / Hugo），写 Markdown 自动生成列表和 RSS。
-届时这个仓库的 HTML 可以直接迁移成主题里的模板。
+`node_modules/` 和 `public/` 已在 `.gitignore` 里，不要提交。

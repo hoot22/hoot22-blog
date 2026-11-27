@@ -1,0 +1,91 @@
+# ============================================================
+# Hexo 站点配置
+# 文档：https://hexo.io/zh-cn/docs/configuration
+# 主题的具体配置在 _config.anzhiyu.yml（不要改 themes/ 里的文件）
+# ============================================================
+
+# ---------- 站点 ----------
+title: 我的博客
+subtitle: ''
+description: '这里写一句站点简介，会出现在侧边栏和搜索结果里。'
+keywords:
+author: hoot22
+language: zh-CN
+timezone: 'Asia/Shanghai'
+
+# ---------- URL ----------
+# ⚠️ 部署前必须改！
+# 部署到 https://<用户名>.github.io/<仓库名>/ 时：
+#   url: https://<用户名>.github.io/<仓库名>
+#   root: /<仓库名>/
+# 部署到 https://<用户名>.github.io/（仓库名是 <用户名>.github.io）时：
+#   url: https://<用户名>.github.io
+#   root: /
+url: https://example.com
+root: /
+permalink: :year/:month/:day/:title/
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# ---------- 目录 ----------
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# ---------- 写作 ----------
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+
+# 代码高亮（主题自己接管样式，这里保持 highlight.js）
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+
+# ---------- 首页 ----------
+index_generator:
+  path: ''
+  per_page: 8
+  order_by: -date
+
+# ---------- 分类 / 标签 ----------
+default_category: 未分类
+category_map:
+tag_map:
+
+# ---------- 日期格式 ----------
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+
+# 分页
+per_page: 8
+pagination_dir: page
+
+# ---------- 搜索（配合主题的本地搜索） ----------
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
+
+# ---------- 主题 ----------
+theme: anzhiyu
