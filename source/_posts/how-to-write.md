@@ -6,6 +6,7 @@ tags:
   - 教程
 categories:
   - 博客
+top_img: /img/banner.svg
 description: 从新建文章到发布上线，这套博客的完整写作流程。
 ---
 

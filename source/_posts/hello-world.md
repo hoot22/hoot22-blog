@@ -6,6 +6,7 @@ tags:
   - 开始
 categories:
   - 博客
+top_img: /img/banner.svg
 description: 第一篇文章：演示一下 Markdown 在这套主题里的排版效果。
 ---
 
