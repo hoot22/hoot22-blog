@@ -100,9 +100,10 @@ runtimeshow:
   publish_date: 11/28/2026 00:00:00
 
 # ---------- 打赏二维码 ----------
-# 默认用本地占位图；换成自己的收款码：把图放进 source/img/ 再改下面两行路径
+# 已关闭：不显示赞赏按钮、二维码和「赞赏者名单」入口。
+# 想重新打开：enable 改 true，并把下面的占位图换成自己的收款码
 reward:
-  enable: true
+  enable: false
   QR_code:
     - img: /img/reward-wechat.svg
       link:
@@ -163,9 +164,16 @@ peoplecanvas:
 sidebar:
   nav_menu_project: false
 
-# 左下角音乐播放器（默认加载主题作者的网易云歌单）
+# 左下角音乐播放器（悬浮），歌单换成自己的网易云歌单
+# 歌单：1 francedx  https://music.163.com/playlist?id=18017218966
+# 歌单必须是公开的；换歌单改 id 和 all_playlist 即可
 nav_music:
-  enable: false
+  enable: true
+  console_widescreen_music: false # 宽屏时中控台显示音乐
+  id: 18017218966
+  server: netease
+  volume: 0.7 # 默认音量
+  all_playlist: https://music.163.com/playlist?id=18017218966 # 右键菜单「查看所有歌曲」
 
 # 中控台「最新评论」卡片（没配评论服务时会一直显示「加载中」）
 newest_comments:

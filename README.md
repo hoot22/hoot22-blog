@@ -90,6 +90,9 @@ my-blog/
 > `layout/includes/anzhiyu/rightmenu.pug`、`layout/includes/post/reward.pug`、
 > `layout/includes/additional-js.pug`、`scripts/helpers/catalog_list.js`、
 > `scripts/helpers/tags_page_list.js`。
+>
+> 另外 `layout/includes/anzhiyu/console.pug` 的中控台打赏卡片补了
+> `reward.enable` 判断（主题原版关掉打赏后仍会渲染二维码）。
 
 ---
 

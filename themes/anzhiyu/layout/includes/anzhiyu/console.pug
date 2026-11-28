@@ -1,11 +1,13 @@
 #console
-  .console-card-group-reward
-    ul.reward-all.console-card
-      each item in theme.reward.QR_code
-        li.reward-item
-          a(href=url_for(item.link || item.img), target='_blank')
-            img.post-qr-code-img(alt=item.text, src=url_for(item.img))
-          .post-qr-code-desc=item.text
+  //- 主题原版没判断 reward.enable，关闭打赏后中控台仍会渲染二维码
+  if theme.reward.enable && theme.reward.QR_code
+    .console-card-group-reward
+      ul.reward-all.console-card
+        each item in theme.reward.QR_code
+          li.reward-item
+            a(href=url_for(item.link || item.img), target='_blank')
+              img.post-qr-code-img(alt=item.text, src=url_for(item.img))
+            .post-qr-code-desc=item.text
   .console-card-group
     .console-card-group-left
       !=partial('includes/widget/card_newest_comment', {}, {cache: true})
