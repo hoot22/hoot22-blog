@@ -1,4 +1,5 @@
 hexo.extend.helper.register('tags_page_list', function (type) {
+  const root = hexo.config.root || '/';
   const tags = hexo.locals.get(type);
 
   // Manually sort tags based on the length of tag names
@@ -15,7 +16,7 @@ hexo.extend.helper.register('tags_page_list', function (type) {
   let html = ``;
   sortedTags.forEach(function (item) {
     html += `
-      <a href="/${item.path}" id="/${item.path}">
+      <a href="${root}${item.path}" id="${root}${item.path}">
         <span class="tags-punctuation">#</span>${item.name}
         <span class="tagsPageCount">${item.length}</span>
       </a>

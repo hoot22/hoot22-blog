@@ -7,22 +7,23 @@
 # ---------- 站点 ----------
 title: 我的博客
 subtitle: ''
-description: '这里写一句站点简介，会出现在侧边栏和搜索结果里。'
+description: '记录折腾过的工具和踩过的坑。'
 keywords:
 author: hoot22
 language: zh-CN
 timezone: 'Asia/Shanghai'
 
 # ---------- URL ----------
-# ⚠️ 部署前必须改！
+# 当前部署到 GitHub 项目页：https://hoot22.github.io/hoot22-blog/
+# 换仓库名 / 换域名时，这里和 _config.anzhiyu.yml 的 index_img 都要同步改。
 # 部署到 https://<用户名>.github.io/<仓库名>/ 时：
 #   url: https://<用户名>.github.io/<仓库名>
 #   root: /<仓库名>/
 # 部署到 https://<用户名>.github.io/（仓库名是 <用户名>.github.io）时：
 #   url: https://<用户名>.github.io
 #   root: /
-url: https://example.com
-root: /
+url: https://hoot22.github.io/hoot22-blog
+root: /hoot22-blog/
 permalink: :year/:month/:day/:title/
 pretty_urls:
   trailing_index: true

@@ -27,9 +27,11 @@ avatar:
 favicon: /img/favicon.svg
 
 # ---------- 首页 / 文章顶部大图 ----------
-# 注意：index_img 必须是「整条 CSS background 声明」，只写路径会失效（标题会变白字白底）
-# 想换成自己的图：放进 source/img/，把两处路径改成 /img/你的图.jpg
-index_img: "background: url(/img/banner.svg) top / cover no-repeat"
+# 注意 1：index_img 必须是「整条 CSS background 声明」，只写路径会失效（标题会变白字白底）
+# 注意 2：这条 CSS 是原样写进页面 style 的，不会经过 url_for，所以必须用完整网址；
+#         写 /img/banner.svg 在项目页（子路径 /hoot22-blog/）下会 404。
+# 想换成自己的图：放进 source/img/，改下面的完整网址即可。
+index_img: "background: url(https://hoot22.github.io/hoot22-blog/img/banner.svg) top / cover no-repeat"
 default_top_img: /img/banner.svg
 
 # ---------- 首页副标题（打字机效果） ----------
@@ -114,3 +116,72 @@ reward:
 # 想只保留部分平台：enable: true 并改 sites，例如 sites: wechat,weibo
 sharejs:
   enable: false
+
+# ============================================================
+# 主题默认值修正
+# 下面这些主题默认值带主题作者的个人信息，或依赖没配置的服务；
+# 不覆盖的话会直接显示在页面上，所以统一在这里改掉。
+# ============================================================
+
+# 文章页 IP 属地（主题默认写「长沙」，清空就不显示）
+post_copyright:
+  location:
+
+# 首页顶部横幅的标题、副标题与分类按钮
+# （主题默认是作者自己的文案，分类还指向不存在的分类页）
+home_top:
+  title: 记录与折腾
+  subTitle: 写点东西，留点记录。
+  siteText: hoot22.github.io
+  category:
+    - name: 博客
+      path: /categories/博客/
+      shadow: var(--anzhiyu-shadow-blue)
+      class: blue
+      icon: anzhiyu-icon-shapes
+    - name: 教程
+      path: /tags/教程/
+      shadow: var(--anzhiyu-shadow-red)
+      class: red
+      icon: anzhiyu-icon-book
+    - name: 随笔
+      path: /tags/随笔/
+      shadow: var(--anzhiyu-shadow-green)
+      class: green
+      icon: anzhiyu-icon-dove
+
+# 文章顶部 AI 摘要（主题默认开着，品牌是 AnZhiYu、按钮指向作者的付费页；
+# 只有文章 front-matter 写 ai: true 才会出现，不用就关掉）
+post_head_ai_description:
+  enable: false
+
+# 首页横幅的人物画布（默认用主题作者上传的图片，关掉后显示标题和标签）
+peoplecanvas:
+  enable: false
+
+# 侧边栏「项目」列表（默认是主题作者的网站链接）
+sidebar:
+  nav_menu_project: false
+
+# 左下角音乐播放器（默认加载主题作者的网易云歌单）
+nav_music:
+  enable: false
+
+# 中控台「最新评论」卡片（没配评论服务时会一直显示「加载中」）
+newest_comments:
+  enable: false
+
+# 文章底部工具里的二维码 / 微博 / 复制链接
+# （和上面关闭分享的意图保持一致，只保留打赏按钮）
+ptool:
+  share_mobile: false
+  share_weibo: false
+  share_copyurl: false
+
+# 切换标签页时的标题彩蛋（主题作者的口吻）
+diytitle:
+  enable: false
+
+# 404 页背景（主题默认用作者图床上的远程 gif）
+error_404:
+  background: /img/banner.svg

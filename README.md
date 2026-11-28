@@ -82,6 +82,14 @@ my-blog/
 
 > **不要直接改 `themes/anzhiyu/` 里的文件**。主题配置统一写在 `_config.anzhiyu.yml`，
 > 它会覆盖主题默认值（深度合并），这样以后更新主题不会丢配置。
+>
+> **例外（升级主题时要重新应用）**：本仓库部署在 GitHub 项目页的子路径
+> `/hoot22-blog/` 下，主题里有几处硬编码的根路径（分类栏「更多」、标签/分类列表、
+> 右键菜单、打赏名单、`/anzhiyu/random.js`）已改成 `url_for(...)`，否则子路径下会 404。
+> 涉及文件：`layout/category.pug`、`layout/includes/categoryGroup.pug`、
+> `layout/includes/anzhiyu/rightmenu.pug`、`layout/includes/post/reward.pug`、
+> `layout/includes/additional-js.pug`、`scripts/helpers/catalog_list.js`、
+> `scripts/helpers/tags_page_list.js`。
 
 ---
 
@@ -118,6 +126,9 @@ timezone: 'Asia/Shanghai'
 ---
 
 ## 部署到 GitHub Pages
+
+当前部署：仓库 [hoot22/hoot22-blog](https://github.com/hoot22/hoot22-blog)，
+站点地址 https://hoot22.github.io/hoot22-blog/ ，由 `main` 分支推送后自动构建。
 
 1. 在 GitHub 新建仓库（比如 `my-blog`），把本仓库推上去：
 
