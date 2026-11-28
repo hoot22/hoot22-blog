@@ -179,8 +179,7 @@ nav_music:
 newest_comments:
   enable: false
 
-# 文章底部工具里的二维码 / 微博 / 复制链接
-# （和上面关闭分享的意图保持一致，只保留打赏按钮）
+# 文章底部工具里的二维码 / 微博 / 复制链接（分享都关掉）
 ptool:
   share_mobile: false
   share_weibo: false
@@ -193,3 +192,22 @@ diytitle:
 # 404 页背景（主题默认用作者图床上的远程 gif）
 error_404:
   background: /img/banner.svg
+
+# ---------- 让手机上也显示左下角音乐播放器 ----------
+# 主题默认在屏幕宽度 <=1200px 时把 #nav-music 藏掉（只给电脑看）。
+# 这里覆盖回来，并把位置抬高一点、稍微缩小，避免压住手机底部工具栏。
+inject:
+  head:
+    - |
+      <style>
+        @media screen and (max-width: 1200px) {
+          #nav-music {
+            display: flex !important;
+            left: 12px;
+            bottom: 86px;
+            z-index: 900;
+            transform: scale(0.9);
+            transform-origin: left bottom;
+          }
+        }
+      </style>
