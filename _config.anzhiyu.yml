@@ -90,8 +90,10 @@ comments:
 aside:
   card_weixin:
     enable: false
-    face: /img/wechat-front.svg
-    backFace: /img/wechat-qrcode.svg
+    # 公众号占位图已删除。想用：把正面图和二维码图放进 source/img/，
+    # 再把 enable 改成 true 并补上 face / backFace 两个路径。
+    # face:
+    # backFace:
 
 # ---------- 建站天数（侧边栏「网站资讯」卡片） ----------
 # 格式：月/日/年 时:分:秒（Month/Day/Year）
@@ -101,16 +103,15 @@ runtimeshow:
 
 # ---------- 打赏二维码 ----------
 # 已关闭：不显示赞赏按钮、二维码和「赞赏者名单」入口。
-# 想重新打开：enable 改 true，并把下面的占位图换成自己的收款码
+# 原来的两张占位收款图已删除，所以这里不留 QR_code 条目。
+# 想重新打开：enable 改 true，把微信/支付宝收款码放进 source/img/，再补：
+#   QR_code:
+#     - img: /img/你的微信收款码.png
+#       link:
+#       text: 微信
 reward:
   enable: false
-  QR_code:
-    - img: /img/reward-wechat.svg
-      link:
-      text: 微信
-    - img: /img/reward-alipay.svg
-      link:
-      text: 支付宝
+  QR_code: []
 
 # ---------- 文章底部社交分享按钮 ----------
 # 默认关闭（主题默认会显示 Facebook / Twitter / 微信 / 微博 / QQ）

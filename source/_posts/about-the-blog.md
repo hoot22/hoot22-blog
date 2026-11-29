@@ -6,6 +6,7 @@ tags:
 categories:
   - 博客
 top_img: /img/banner.svg
+cover: /img/banner.svg
 description: 第一篇正式文章：讲述一下这个站的来源
 ---
 
