@@ -85,11 +85,12 @@ my-blog/
 >
 > **例外（升级主题时要重新应用）**：本仓库部署在 GitHub 项目页的子路径
 > `/hoot22-blog/` 下，主题里有几处硬编码的根路径（分类栏「更多」、标签/分类列表、
-> 右键菜单、打赏名单、`/anzhiyu/random.js`）已改成 `url_for(...)`，否则子路径下会 404。
+> 右键菜单、打赏名单、`/anzhiyu/random.js`、首页置顶卡片封面）已改成 `url_for(...)`，
+> 否则子路径下会 404。
 > 涉及文件：`layout/category.pug`、`layout/includes/categoryGroup.pug`、
 > `layout/includes/anzhiyu/rightmenu.pug`、`layout/includes/post/reward.pug`、
-> `layout/includes/additional-js.pug`、`scripts/helpers/catalog_list.js`、
-> `scripts/helpers/tags_page_list.js`。
+> `layout/includes/additional-js.pug`、`layout/includes/top/top.pug`、
+> `scripts/helpers/catalog_list.js`、`scripts/helpers/tags_page_list.js`。
 >
 > 另外 `layout/includes/anzhiyu/console.pug` 的中控台打赏卡片补了
 > `reward.enable` 判断（主题原版关掉打赏后仍会渲染二维码）。
