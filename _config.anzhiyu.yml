@@ -181,6 +181,10 @@ newest_comments:
 
 # 文章底部工具里的二维码 / 微博 / 复制链接（分享都关掉）
 ptool:
+  # 打赏关掉、三个分享按钮也关掉后，这个工具条里什么都不剩，
+  # 但空容器仍会占一块高度（版权卡片里「原创」和版权声明之间那块空白）。
+  # 整体关掉；以后要用分享按钮时改回 true，并打开对应的 share_* 开关。
+  enable: false
   share_mobile: false
   share_weibo: false
   share_copyurl: false
