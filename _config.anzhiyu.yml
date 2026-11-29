@@ -20,7 +20,7 @@ social:
 
 # ---------- 头像 ----------
 avatar:
-  img: /img/avatar.svg
+  img: /img/author-avatar.png
   effect: false
 
 # ---------- 站点图标 ----------
