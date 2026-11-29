@@ -3,23 +3,22 @@ title: 关于
 date: 2026-11-27 23:10:00
 ---
 
-写一两句你是谁、在做什么。不用写成简历。
+我是 hoot22，一个普通中学生，平时写点小工具，最近在学做游戏。
 
 ## 在做
 
-- 占位：你正在做的项目或学习方向
-- 占位：最近在折腾的东西
+- **markdown-reader** —— 用 Godot 写的 Markdown 文档阅读器
+- **simple-forum** —— 一个简单的小论坛
+- 以及自己的游戏
 
 ## 技术
 
-平时用 GDScript、Python、一点 TypeScript。
+平时用 Godot（GDScript）、Python
+
+## 这个站
+
+写点东西，留点记录：折腾过的工具、踩过的坑、做项目时的想法。
 
 ## 联系
 
 - GitHub：[hoot22](https://github.com/hoot22)
-- 邮箱：换成你的
-
-## 关于这个站
-
-纯静态博客，Hexo 生成 + AnZhiYu 主题，托管在 GitHub Pages。
-所有文章在 `source/_posts/` 里，用 Markdown 写。
